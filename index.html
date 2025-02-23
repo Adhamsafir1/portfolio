@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adham Safir's Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div id="menu-icon" class="menu-icon">☰</div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Add this to your HTML -->
+<!-- <canvas id="networkCanvas"></canvas> -->
+
+    <section id="home" class="home">
+        <div class="home-content">
+            <h1>Adham Safir</h1>
+            <h3>Web Developer</h3>
+            <p>Welcome to my portfolio website. Here you can find information about my skills, certifications, projects, and how to contact me.</p>
+        </div>
+        <div class="home-img">
+            <img src="images/profile.jpg" alt="Adham Safir">
+        </div>
+       
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>Hello! I'm Adham Safir, a passionate web developer with experience in creating dynamic and responsive websites. I love coding and continuously learning new technologies to improve my skills.</p>
+    </section>
+
+    <section id="skills" class="skills">
+        <h1>Skills</h1>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h2>Frontend</h2>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <i class="fab fa-html5"></i>
+                        <h3>HTML</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-css3-alt"></i>
+                        <h3>CSS</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-js"></i>
+                        <h3>JavaScript</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h2>Backend</h2>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <i class="fab fa-node-js"></i>
+                        <h3>Node.js</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-database"></i>
+                        <h3>SQL</h3>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="skill-category">
+                <h2>Machine Learning</h2>
+                <div class="tool-list">
+                    <div class="tool-item">
+                        <img src="images/pandas-logo.png" alt="Pandas" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <img src="images/numpy-logo.png" alt="NumPy" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <img src="images/opencv-logo.png" alt="OpenCV" class="tool-logo">
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <section id="certifications" class="certifications">
+        <h1>Certifications</h1>
+        <div class="certifications-container">
+            <div class="certificate-item" onclick="showImage('images/c++.jpeg')">
+                <img src="images/c++.jpeg" alt="Certification 1">
+                <h3>C++ for Competitive Programming</h3>
+            </div>
+            <div class="certificate-item" onclick="showImage('images/nptel.jpeg')">
+                <img src="images/nptel.jpeg" alt="Certification 2">
+                <h3>NPTEL - Java</h3>
+            </div>
+            <div class="certificate-item" onclick="showImage('images/Python.jpeg')">
+                <img src="images/Python.jpeg" alt="Certification 3">
+                <h3>HackerRank - Python</h3>
+            </div>
+            <div class="certificate-item" onclick="showImage('images/problemsolving.jpeg')">
+                <img src="images/problemsolving.jpeg" alt="Certification 4">
+                <h3>HackerRank - Problem Solving</h3>
+            </div>
+            <div class="certificate-item" onclick="showImage('images/aws.jpeg')">
+                <img src="images/aws.jpeg" alt="Certification 5">
+                <h3>AWS - Foundations</h3>
+            </div>
+            <div class="certificate-item" onclick="showImage('images/prompt.jpeg')">
+                <img src="images/prompt.jpeg" alt="Certification 6">
+                <h3>ChatGPT prompt engineering </h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h1>Projects</h1>
+        <div class="projects-container">
+            <div class="project-item">
+                <h2>Intrusion Detection System for ICS Network Traffic</h2>
+                <p>Engineered an Intrusion Detection System (IDS) to monitor and protect Industrial Control Systems (ICS) from cyber threats by analyzing network traffic for anomalies.</p>
+            </div>
+            <div class="project-item">
+                <h2>DeepFake Detection for Image</h2>
+                <p>Deepfake detection analyzes images to determine whether they are real or artificially manipulated. It uses AI to identify inconsistencies in textures, lighting, and facial movements.</p>
+            </div>
+            <div class="project-item">
+                <h2>Face and Object Blur Project</h2>
+                <p>Developed a machine learning model that detects and blurs faces and objects in images using computer vision. This enhances privacy by protecting sensitive data in visual content.</p>
+            </div>
+            <div class="project-item">
+                <h2>AI Text Summarizer</h2>
+                <p>AI Text Summarizer is a tool that condenses long texts into concise summaries using natural language processing (NLP). It extracts key information while preserving the original meaning for quick comprehension.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h1>Contact</h1>
+        <ul class="contact-details">
+            <li><i class="fas fa-envelope"></i> adhamsafir1@gmail.com</li>
+            <li><i class="fas fa-phone"></i> 8489611045</li>
+            <li><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</li>
+        </ul>
+        <div class="social">
+            <a href="https://www.linkedin.com/in/adham-safir-7911b625b/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/Adhamsafir1" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:adhamsafir1@gmail.com?subject=Hello%20Adham&body=I%20would%20like%20to%20connect%20with%20you." target="_blank">
+                <i class="fa fa-envelope"></i>
+            </a>
+            <!-- WhatsApp: Pre-filled message -->
+            <a href="https://wa.me/8489611045?text=Hello%20Adham,%20I%20would%20like%20to%20connect%20with%20you." target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </section>
+
+    <div id="imageModal" class="modal" onclick="hideImage()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

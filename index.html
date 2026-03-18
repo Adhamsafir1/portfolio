@@ -1,174 +1,721 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adham Safir's Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <meta name="description"
+        content="Adham Safir J – AI/ML Engineer & Web Developer. Portfolio showcasing AI projects, internship experience, Amazon ML Summer School selection, and skills.">
+    <title>Adham Safir J | AI/ML Engineer & Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <header>
-        <div id="menu-icon" class="menu-icon">☰</div>
-        <nav class="navbar">
+
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="logo">
+            <span class="logo-bracket">&lt;</span>AS<span class="logo-bracket">/&gt;</span>
+        </div>
+        <nav class="navbar" id="navbar">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
         </nav>
+        <div class="header-actions">
+            <a href="#contact" class="btn-header">Hire Me</a>
+            <div class="menu-icon" id="menu-icon">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
     </header>
-    
-    <!-- Add this to your HTML -->
-<!-- <canvas id="networkCanvas"></canvas> -->
 
-    <section id="home" class="home">
+    <!-- ==================== HOME ==================== -->
+    <section class="home" id="home">
         <div class="home-content">
-            <h1>Adham Safir</h1>
-            <h3>Web Developer</h3>
-            <p>Welcome to my portfolio website. Here you can find information about my skills, certifications, projects, and how to contact me.</p>
+            <p class="greeting">Hello, I'm</p>
+            <h1 class="name"></h1>
+            <div class="typing-container">
+                <span class="typing-text" id="typingText"></span>
+                <span class="cursor">|</span>
+            </div>
+            <p class="home-desc">
+                Engineering Graduate passionate about <strong>AI/ML</strong>, digitalisation &amp; sustainable tech.
+                Selected for <span class="badge-inline">Amazon ML Summer School</span> — top 5% nationwide.
+            </p>
+            <div class="home-buttons">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View My Work</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/Adhamsafir1" target="_blank" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/adham-safir-7911b625b/" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/adhamsafir/" target="_blank" aria-label="LeetCode"><i
+                        class="fas fa-code"></i></a>
+                <a href="mailto:adhamsafir1@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
         </div>
         <div class="home-img">
-            <img src="images/profile.jpg" alt="Adham Safir">
+            <div class="img-wrapper">
+                <div class="img-ring"></div>
+                <img src="images/profile.jpg" alt="Adham Safir J">
+                <!-- Floating badges -->
+                <div class="float-badge badge-1">
+                    <i class="fab fa-amazon"></i> Amazon ML
+                </div>
+                <div class="float-badge badge-2">
+                    <i class="fas fa-brain"></i> AI/ML
+                </div>
+                <div class="float-badge badge-3">
+                    <i class="fas fa-code"></i> 700+ LeetCode
+                </div>
+            </div>
         </div>
-       
     </section>
 
-    <section id="about" class="about">
-        <h2>About Me</h2>
-        <p>Hello! I'm Adham Safir, a passionate web developer with experience in creating dynamic and responsive websites. I love coding and continuously learning new technologies to improve my skills.</p>
+    <!-- ==================== ABOUT ==================== -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <span class="section-tag">Who I Am</span>
+            <h2>About Me</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-container">
+            <div class="about-card glass-card">
+                <div class="about-icon"><i class="fas fa-user-circle"></i></div>
+                <p>
+                    I'm <strong>Adham Safir J</strong>, an Engineering Graduate (ECE, May 2026) from <strong>Karpagam
+                        Institute of Technology, Coimbatore</strong> with a learner mindset and integrity-driven
+                    approach to AI/ML, digitalisation, and sustainable technology.
+                </p>
+                <p>
+                    Currently interning as an <strong>AI Orchestration Intern at Zudu AI</strong>, building LLM-powered
+                    agent workflows. I was selected among the <strong>top 5% nationwide</strong> for the Amazon ML
+                    Summer School — a testament to my analytical ability and passion for cutting-edge ML.
+                </p>
+                <p>
+                    Passionate about <strong>energy transition, digitalization, and AI</strong> applied to real-world
+                    impact — including cybersecurity, privacy, and smart systems.
+                </p>
+                <div class="about-edu">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div>
+                        <strong>B.E. Electronics &amp; Communication Engineering</strong>
+                        <span>Karpagam Institute of Technology · Expected May 2026</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-number">&lt;1</div>
+                    <div class="stat-label">Yr Intern Exp</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Projects Built</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number">700+</div>
+                    <div class="stat-label">LeetCode Solved</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Certifications</div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="skills" class="skills">
-        <h1>Skills</h1>
-        <div class="skills-container">
-            <div class="skill-category">
-                <h2>Frontend</h2>
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="experience" id="experience">
+        <div class="section-header">
+            <span class="section-tag">My Journey</span>
+            <h2>Experience</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="timeline">
+
+            <!-- Zudu AI Internship -->
+            <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div class="timeline-title-area">
+                        <h3>AI Orchestration Intern</h3>
+                        <span class="company"><i class="fas fa-building"></i> Zudu AI</span>
+                    </div>
+                    <div class="timeline-meta">
+                        <span class="tl-date"><i class="fas fa-calendar-alt"></i> Dec 2025 – Present</span>
+                        <span class="tl-type remote"><i class="fas fa-wifi"></i> On-site</span>
+                    </div>
+                </div>
+                <ul class="timeline-points">
+                    <li>Drove design and implementation of <strong>LLM-based AI agent workflows</strong> using Python,
+                        achieving <strong>40% latency reduction</strong> through optimised inference pipelines</li>
+                    <li>Built scalable multi-step task orchestration pipelines integrating LLMs with external APIs,
+                        databases, and tools for production-scale digital automation</li>
+                    <li>Applied <strong>MLOps best practices</strong> including Docker containerisation, CI/CD
+                        pipelines, and model monitoring for robust, maintainable deployments</li>
+                    <li>Implemented <strong>prompt engineering, tool calling, and memory management</strong> strategies
+                        to improve AI system reliability and accuracy</li>
+                    <li>Collaborated with cross-functional teams to convert prototypes into production-ready services
+                    </li>
+                </ul>
+                <div class="timeline-tags">
+                    <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LLMs</span>
+                    <span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">MLOps</span>
+                </div>
+            </div>
+
+            <!-- Amazon ML Summer School -->
+            <div class="timeline-item glass-card amazon-card">
+                <div class="timeline-dot amazon-dot"></div>
+                <div class="timeline-header">
+                    <div class="timeline-title-area">
+                        <h3>ML Summer School Participant</h3>
+                        <span class="company"><i class="fab fa-amazon"></i> Amazon</span>
+                    </div>
+                    <div class="timeline-meta">
+                        <span class="tl-date"><i class="fas fa-calendar-alt"></i> Oct 2025</span>
+                        <span class="tl-type virtual"><i class="fas fa-globe"></i> Virtual · Nationwide</span>
+                    </div>
+                </div>
+                <div class="amazon-highlight">
+                    <i class="fas fa-medal"></i>
+                    <span>Selected among <strong>Top 5% nationwide</strong> — one of the most competitive ML programs in
+                        India</span>
+                </div>
+                <ul class="timeline-points">
+                    <li>Built strong foundations in <strong>Machine Learning, Deep Learning, NLP,</strong> and
+                        Recommender Systems, learning from Amazon scientists and engineers</li>
+                    <li>Completed hands-on assignments applying model evaluation, optimisation, and real-world ML
+                        trade-offs</li>
+                    <li>Demonstrated strong analytical ability and problem-solving under a structured, rigorous
+                        curriculum</li>
+                </ul>
+                <div class="timeline-tags">
+                    <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span>
+                    <span class="tag">NLP</span><span class="tag">Recommender Systems</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section class="skills" id="skills">
+        <div class="section-header">
+            <span class="section-tag">What I Know</span>
+            <h2>Technical Skills</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="skills-grid">
+
+            <div class="skill-category glass-card">
+                <div class="skill-cat-header">
+                    <i class="fas fa-code cat-icon"></i>
+                    <h3>Programming Languages</h3>
+                </div>
                 <div class="skill-list">
                     <div class="skill-item">
-                        <i class="fab fa-html5"></i>
-                        <h3>HTML</h3>
+                        <div class="skill-icon-wrap"><i class="fab fa-python"></i></div>
+                        <span>Python</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:95%"></div>
+                        </div>
                     </div>
                     <div class="skill-item">
-                        <i class="fab fa-css3-alt"></i>
-                        <h3>CSS</h3>
+                        <div class="skill-icon-wrap"><i class="fab fa-java"></i></div>
+                        <span>Java</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:80%"></div>
+                        </div>
                     </div>
                     <div class="skill-item">
-                        <i class="fab fa-js"></i>
-                        <h3>JavaScript</h3>
+                        <div class="skill-icon-wrap"><i class="fas fa-copyright"></i></div>
+                        <span>C++</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-database"></i></div>
+                        <span>SQL</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:75%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="skill-category">
-                <h2>Backend</h2>
+
+            <div class="skill-category glass-card">
+                <div class="skill-cat-header">
+                    <i class="fas fa-brain cat-icon"></i>
+                    <h3>AI &amp; Machine Learning</h3>
+                </div>
                 <div class="skill-list">
                     <div class="skill-item">
-                        <i class="fab fa-node-js"></i>
-                        <h3>Node.js</h3>
+                        <div class="skill-icon-wrap"><i class="fas fa-fire"></i></div>
+                        <span>TensorFlow / PyTorch</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:85%"></div>
+                        </div>
                     </div>
                     <div class="skill-item">
-                        <i class="fas fa-database"></i>
-                        <h3>SQL</h3>
+                        <div class="skill-icon-wrap"><i class="fas fa-robot"></i></div>
+                        <span>NLP / LLMs</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-eye"></i></div>
+                        <span>Computer Vision / OpenCV</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-chart-line"></i></div>
+                        <span>Scikit-learn / Pandas</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:88%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <!-- <div class="skill-category">
-                <h2>Machine Learning</h2>
-                <div class="tool-list">
-                    <div class="tool-item">
-                        <img src="images/pandas-logo.png" alt="Pandas" class="tool-logo">
+
+            <div class="skill-category glass-card">
+                <div class="skill-cat-header">
+                    <i class="fas fa-cloud cat-icon"></i>
+                    <h3>Cloud &amp; DevOps</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fab fa-microsoft"></i></div>
+                        <span>Azure Cloud</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:70%"></div>
+                        </div>
                     </div>
-                    <div class="tool-item">
-                        <img src="images/numpy-logo.png" alt="NumPy" class="tool-logo">
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fab fa-docker"></i></div>
+                        <span>Docker / CI-CD</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:80%"></div>
+                        </div>
                     </div>
-                    <div class="tool-item">
-                        <img src="images/opencv-logo.png" alt="OpenCV" class="tool-logo">
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fab fa-git-alt"></i></div>
+                        <span>Git / GitHub</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-cogs"></i></div>
+                        <span>MLOps</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:78%"></div>
+                        </div>
                     </div>
                 </div>
-            </div> -->
+            </div>
+
+            <div class="skill-category glass-card">
+                <div class="skill-cat-header">
+                    <i class="fas fa-toolbox cat-icon"></i>
+                    <h3>Frameworks &amp; Tools</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-link"></i></div>
+                        <span>LangChain / FAISS</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fab fa-js-square"></i></div>
+                        <span>Node.js / REST APIs</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fas fa-laptop-code"></i></div>
+                        <span>HTML / CSS / JS</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon-wrap"><i class="fab fa-aws"></i></div>
+                        <span>AWS Cloud</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--progress:65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tech Chips -->
+        <div class="tech-chips">
+            <span class="chip">YOLOv8</span>
+            <span class="chip">Vector Databases</span>
+            <span class="chip">Semantic Search</span>
+            <span class="chip">Agile / Scrum</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">Jupyter Notebook</span>
+            <span class="chip">Pytest</span>
+            <span class="chip">NumPy</span>
+            <span class="chip">Predictive Modelling</span>
         </div>
     </section>
 
-    <section id="certifications" class="certifications">
-        <h1>Certifications</h1>
-        <div class="certifications-container">
-            <div class="certificate-item" onclick="showImage('images/c++.jpeg')">
-                <img src="images/c++.jpeg" alt="Certification 1">
-                <h3>C++ for Competitive Programming</h3>
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <span class="section-tag">What I've Built</span>
+            <h2>Key Projects</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card glass-card featured">
+                <div class="featured-label">Featured</div>
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #ef4444;"><i class="fas fa-shield-alt"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>RE-DACT</h3>
+                <p class="project-sub">Privacy-Focused Data Redaction Tool</p>
+                <p>Intelligent tool to automatically detect and redact sensitive PII across <strong>text, images, and
+                        video</strong> — enabling data governance across finance, healthcare, and government. Features
+                    customisable redaction levels and dual-view comparison.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">OpenCV</span>
+                    <span class="tag">YOLOv8</span><span class="tag">Machine Learning</span>
+                </div>
             </div>
-            <div class="certificate-item" onclick="showImage('images/nptel.jpeg')">
-                <img src="images/nptel.jpeg" alt="Certification 2">
-                <h3>NPTEL - Java</h3>
+
+            <div class="project-card glass-card featured">
+                <div class="featured-label">Featured</div>
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #8b5cf6;"><i class="fas fa-search-plus"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>Agentic-RAG</h3>
+                <p class="project-sub">Intelligent Document Retrieval System</p>
+                <p>Autonomous <strong>Retrieval-Augmented Generation</strong> system using LangChain, FAISS vector
+                    database, and Gemini API. Agents retrieve and reason over context-relevant documents with memory and
+                    multi-step task planning.</p>
+                <div class="project-tags">
+                    <span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Gemini API</span>
+                    <span class="tag">Vector DB</span><span class="tag">Python</span>
+                </div>
             </div>
-            <div class="certificate-item" onclick="showImage('images/Python.jpeg')">
-                <img src="images/Python.jpeg" alt="Certification 3">
-                <h3>HackerRank - Python</h3>
+
+            <div class="project-card glass-card featured">
+                <div class="featured-label">Featured</div>
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #10b981;"><i class="fab fa-chrome"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>Job Application Assistant</h3>
+                <p class="project-sub">Chrome Extension for Smarter Job Hunting</p>
+                <p>Chrome extension using NLP and Gemini AI APIs to analyse job descriptions and suggest real-time
+                    resume improvements — <strong>reducing manual effort by 70%</strong>. Compatible with 20+ job boards
+                    including LinkedIn and Indeed.</p>
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span><span class="tag">NLP</span><span class="tag">Gemini API</span>
+                    <span class="tag">Chrome Extension</span>
+                </div>
             </div>
-            <div class="certificate-item" onclick="showImage('images/problemsolving.jpeg')">
-                <img src="images/problemsolving.jpeg" alt="Certification 4">
-                <h3>HackerRank - Problem Solving</h3>
+
+            <div class="project-card glass-card">
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #f59e0b;"><i class="fas fa-shield-virus"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>Intrusion Detection System</h3>
+                <p class="project-sub">ICS Network Traffic Security</p>
+                <p>ML-powered IDS to monitor and protect Industrial Control Systems (ICS) from cyber threats by
+                    analysing network traffic patterns for anomalies.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">ML</span><span
+                        class="tag">Cybersecurity</span><span class="tag">ICS</span>
+                </div>
             </div>
-            <div class="certificate-item" onclick="showImage('images/aws.jpeg')">
-                <img src="images/aws.jpeg" alt="Certification 5">
-                <h3>AWS - Foundations</h3>
+
+            <div class="project-card glass-card">
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #06b6d4;"><i class="fas fa-eye-slash"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>DeepFake Detection</h3>
+                <p class="project-sub">Image Authenticity Verification</p>
+                <p>AI system that analyses images to determine whether they are real or artificially manipulated,
+                    identifying inconsistencies in textures and lighting using deep learning.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">Computer
+                        Vision</span>
+                </div>
             </div>
-            <div class="certificate-item" onclick="showImage('images/prompt.jpeg')">
-                <img src="images/prompt.jpeg" alt="Certification 6">
-                <h3>ChatGPT prompt engineering </h3>
+
+            <div class="project-card glass-card">
+                <div class="project-header">
+                    <div class="project-icon" style="--icon-color: #ec4899;"><i class="fas fa-file-alt"></i></div>
+                    <div class="project-links">
+                        <a href="https://github.com/Adhamsafir1" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>AI Text Summarizer</h3>
+                <p class="project-sub">NLP-Powered Content Condensation</p>
+                <p>Tool that condenses long texts into concise, accurate summaries using Natural Language Processing
+                    (NLP), extracting key information while preserving original meaning.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">AI</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section class="achievements" id="achievements">
+        <div class="section-header">
+            <span class="section-tag">Highlights</span>
+            <h2>Achievements &amp; Certifications</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="ach-cert-grid">
+            <div class="ach-col">
+                <h3 class="sub-heading"><i class="fas fa-trophy"></i> Achievements</h3>
+                <div class="achievements-list">
+                    <div class="ach-card glass-card">
+                        <div class="ach-icon amazon-bg"><i class="fab fa-amazon"></i></div>
+                        <div class="ach-content">
+                            <h4>Amazon ML Summer School</h4>
+                            <p>Selected in <strong>Top 5% nationwide</strong> — out of thousands of engineering students
+                                across India</p>
+                        </div>
+                    </div>
+                    <div class="ach-card glass-card">
+                        <div class="ach-icon leetcode-bg"><i class="fas fa-code"></i></div>
+                        <div class="ach-content">
+                            <h4>700+ LeetCode Problems</h4>
+                            <p>Solved 700+ algorithmic problems on LeetCode and <strong>200+ on GeeksforGeeks</strong> —
+                                demonstrating strong problem-solving and resilience</p>
+                        </div>
+                    </div>
+                    <div class="ach-card glass-card">
+                        <div class="ach-icon trophy-bg"><i class="fas fa-medal"></i></div>
+                        <div class="ach-content">
+                            <h4>1st Place — Web Design Competition</h4>
+                            <p>Winner at <strong>CynoSurE-23</strong>, KCISL Institute of Technology — National Level
+                                Technical Fest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cert-col">
+                <h3 class="sub-heading"><i class="fas fa-certificate"></i> Certifications</h3>
+                <div class="certs-list">
+                    <div class="cert-card glass-card" onclick="openCertModal('images/nptel.jpeg')">
+                        <div class="cert-icon" style="--cert-color: #e38d13;"><i class="fab fa-java cert-ico"></i></div>
+                        <div class="cert-info">
+                            <h4>Java Data Structures &amp; Algorithms</h4>
+                            <span class="cert-issuer"><i class="fas fa-university"></i> NPTEL / IIT</span>
+                        </div>
+                        <div class="cert-badge">Certified</div>
+                    </div>
+                    <div class="cert-card glass-card" onclick="openCertModal('images/aws.jpeg')">
+                        <div class="cert-icon" style="--cert-color: #ff9900;"><i class="fab fa-aws cert-ico"></i></div>
+                        <div class="cert-info">
+                            <h4>Cloud Foundations</h4>
+                            <span class="cert-issuer"><i class="fab fa-aws"></i> AWS Academy</span>
+                        </div>
+                        <div class="cert-badge">Certified</div>
+                    </div>
+                    <div class="cert-card glass-card" onclick="openCertModal('images/prompt.jpeg')">
+                        <div class="cert-icon" style="--cert-color: #10a37f;"><i class="fas fa-robot cert-ico"></i>
+                        </div>
+                        <div class="cert-info">
+                            <h4>Prompt Engineering</h4>
+                            <span class="cert-issuer"><i class="fas fa-microchip"></i> OpenAI / DeepLearning.AI</span>
+                        </div>
+                        <div class="cert-badge">Certified</div>
+                    </div>
+                    <div class="cert-card glass-card" onclick="openCertModal('images/python.jpeg')">
+                        <div class="cert-icon" style="--cert-color: #00b388;"><i class="fab fa-python cert-ico"></i>
+                        </div>
+                        <div class="cert-info">
+                            <h4>Problem Solving in Python</h4>
+                            <span class="cert-issuer"><i class="fab fa-hackerrank"></i> HackerRank</span>
+                        </div>
+                        <div class="cert-badge">Certified</div>
+                    </div>
+                    <div class="cert-card glass-card" onclick="openCertModal('images/c++.jpeg')">
+                        <div class="cert-icon" style="--cert-color: #3b79dd;"><i class="fas fa-code cert-ico"></i></div>
+                        <div class="cert-info">
+                            <h4>C++ for Competitive Coding</h4>
+                            <span class="cert-issuer"><i class="fas fa-bolt"></i> Algo Zenith</span>
+                        </div>
+                        <div class="cert-badge">Certified</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="projects">
-        <h1>Projects</h1>
-        <div class="projects-container">
-            <div class="project-item">
-                <h2>Intrusion Detection System for ICS Network Traffic</h2>
-                <p>Engineered an Intrusion Detection System (IDS) to monitor and protect Industrial Control Systems (ICS) from cyber threats by analyzing network traffic for anomalies.</p>
+    <!-- ==================== CONTACT ==================== -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-tag">Let's Talk</span>
+            <h2>Get In Touch</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <p class="contact-intro">I'm open to new opportunities, interesting collaborations, or just a friendly
+                    hello. Let's connect!</p>
+                <div class="contact-items">
+                    <a href="mailto:adhamsafir1@gmail.com" class="contact-item glass-card">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-item-text">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">adhamsafir1@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="tel:+918489611045" class="contact-item glass-card">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-item-text">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-value">+91 84896 11045</span>
+                        </div>
+                    </a>
+                    <div class="contact-item glass-card">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-item-text">
+                            <span class="contact-label">Location</span>
+                            <span class="contact-value">Chennai, India</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/Adhamsafir1" target="_blank" class="contact-item glass-card">
+                        <div class="contact-item-icon"><i class="fab fa-github"></i></div>
+                        <div class="contact-item-text">
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-value">github.com/Adhamsafir1</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/adham-safir-7911b625b/" target="_blank"
+                        class="contact-item glass-card">
+                        <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div class="contact-item-text">
+                            <span class="contact-label">LinkedIn</span>
+                            <span class="contact-value">Adham Safir</span>
+                        </div>
+                    </a>
+                </div>
             </div>
-            <div class="project-item">
-                <h2>DeepFake Detection for Image</h2>
-                <p>Deepfake detection analyzes images to determine whether they are real or artificially manipulated. It uses AI to identify inconsistencies in textures, lighting, and facial movements.</p>
-            </div>
-            <div class="project-item">
-                <h2>Face and Object Blur Project</h2>
-                <p>Developed a machine learning model that detects and blurs faces and objects in images using computer vision. This enhances privacy by protecting sensitive data in visual content.</p>
-            </div>
-            <div class="project-item">
-                <h2>AI Text Summarizer</h2>
-                <p>AI Text Summarizer is a tool that condenses long texts into concise summaries using natural language processing (NLP). It extracts key information while preserving the original meaning for quick comprehension.</p>
-            </div>
+            <form class="contact-form glass-card" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Project Inquiry / Opportunity" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Hello Adham! I'd like to discuss..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    Send Message <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
         </div>
     </section>
 
-    <section id="contact" class="contact">
-        <h1>Contact</h1>
-        <ul class="contact-details">
-            <li><i class="fas fa-envelope"></i> adhamsafir1@gmail.com</li>
-            <li><i class="fas fa-phone"></i> 8489611045</li>
-            <li><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</li>
-        </ul>
-        <div class="social">
-            <a href="https://www.linkedin.com/in/adham-safir-7911b625b/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/Adhamsafir1" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="mailto:adhamsafir1@gmail.com?subject=Hello%20Adham&body=I%20would%20like%20to%20connect%20with%20you." target="_blank">
-                <i class="fa fa-envelope"></i>
-            </a>
-            <!-- WhatsApp: Pre-filled message -->
-            <a href="https://wa.me/8489611045?text=Hello%20Adham,%20I%20would%20like%20to%20connect%20with%20you." target="_blank">
-                <i class="fab fa-whatsapp"></i>
-            </a>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-bracket">&lt;</span>AS<span class="logo-bracket">/&gt;</span>
+            </div>
+            <p>Designed &amp; Built by <span class="highlight">Adham Safir J</span></p>
+            <div class="footer-links">
+                <a href="https://github.com/Adhamsafir1" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/adham-safir-7911b625b/" target="_blank"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:adhamsafir1@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Adham Safir J · Chennai, India</p>
         </div>
-    </section>
+    </footer>
 
-    <div id="imageModal" class="modal" onclick="hideImage()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+    <!-- Modal -->
+    <div class="modal" id="certModal">
+        <div class="modal-overlay" onclick="closeCertModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCertModal()">&times;</button>
+            <img id="modalImg" src="" alt="Certificate">
+        </div>
     </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
     <script src="script.js"></script>
 </body>
+
 </html>

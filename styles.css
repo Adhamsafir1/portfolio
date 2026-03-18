@@ -458,17 +458,16 @@ header.scrolled {
     height: 300px;
 }
 
+/* Animated rotating ring using pseudo-element — works on all browsers */
 .img-ring {
     position: absolute;
-    inset: -12px;
+    inset: -8px;
     border-radius: 50%;
-    border: 3px solid transparent;
-    background: linear-gradient(135deg, var(--primary-color), transparent, var(--accent-color)) border-box;
-    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: destination-out;
-    mask-composite: exclude;
-    animation: rotateBorder 6s linear infinite;
+    background: conic-gradient(from 0deg, var(--primary-color), var(--accent-color), transparent 60%, var(--primary-color));
+    animation: rotateBorder 4s linear infinite;
+    padding: 3px;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), white calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), white calc(100% - 3px));
 }
 
 @keyframes rotateBorder {
@@ -491,11 +490,16 @@ header.scrolled {
     color: rgba(59, 130, 246, 0.5);
 }
 
+/* Profile photo — fills the wrapper circle */
 .home-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 300px;
     height: 300px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: top center;
     box-shadow: 0 0 40px rgba(59, 130, 246, 0.4);
     border: 3px solid rgba(59, 130, 246, 0.3);
 }
@@ -1001,6 +1005,31 @@ header.scrolled {
     border: 1px solid rgba(59, 121, 221, 0.2);
 }
 
+/* Fallback explicit colors for each project card icon */
+.project-card:nth-child(1) .project-icon {
+    color: #ef4444;
+}
+
+.project-card:nth-child(2) .project-icon {
+    color: #8b5cf6;
+}
+
+.project-card:nth-child(3) .project-icon {
+    color: #10b981;
+}
+
+.project-card:nth-child(4) .project-icon {
+    color: #f59e0b;
+}
+
+.project-card:nth-child(5) .project-icon {
+    color: #06b6d4;
+}
+
+.project-card:nth-child(6) .project-icon {
+    color: #ec4899;
+}
+
 .project-links {
     display: flex;
     gap: 0.5rem;
@@ -1176,7 +1205,28 @@ header.scrolled {
 
 .cert-ico {
     font-size: 1.4rem;
-    color: var(--cert-color);
+    color: var(--cert-color, var(--primary-color));
+}
+
+/* Fallback explicit colors for each cert icon */
+.certs-list .cert-card:nth-child(1) .cert-ico {
+    color: #e38d13;
+}
+
+.certs-list .cert-card:nth-child(2) .cert-ico {
+    color: #ff9900;
+}
+
+.certs-list .cert-card:nth-child(3) .cert-ico {
+    color: #10a37f;
+}
+
+.certs-list .cert-card:nth-child(4) .cert-ico {
+    color: #00b388;
+}
+
+.certs-list .cert-card:nth-child(5) .cert-ico {
+    color: #3b79dd;
 }
 
 .cert-info {
@@ -1556,6 +1606,11 @@ footer {
         height: 220px;
     }
 
+    .img-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+
     .img-placeholder {
         font-size: 5rem;
     }
@@ -1653,7 +1708,8 @@ footer {
     }
 
     .img-wrapper,
-    .img-placeholder {
+    .img-placeholder,
+    .home-img img {
         width: 180px;
         height: 180px;
     }

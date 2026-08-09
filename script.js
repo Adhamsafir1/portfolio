@@ -23,7 +23,7 @@ class Particle {
         this.speedX = (Math.random() - 0.5) * 0.4;
         this.speedY = (Math.random() - 0.5) * 0.4;
         this.opacity = Math.random() * 0.35 + 0.08;
-        this.color = Math.random() > 0.5 ? '59, 121, 221' : '59, 130, 246';
+        this.color = Math.random() > 0.5 ? '212, 175, 55' : '255, 223, 0';
     }
     update() {
         this.x += this.speedX;
@@ -55,7 +55,7 @@ function connectParticles() {
                 ctx.beginPath();
                 ctx.moveTo(particles[i].x, particles[i].y);
                 ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.strokeStyle = `rgba(59, 121, 221, ${0.07 * (1 - dist / 120)})`;
+                ctx.strokeStyle = `rgba(212, 175, 55, ${0.07 * (1 - dist / 120)})`;
                 ctx.lineWidth = 0.5;
                 ctx.stroke();
             }
